@@ -116,7 +116,7 @@ QRCode.toCanvas(canvas, 'sample text', function (error) {
 
 If you install through `npm`, precompiled files will be available in `node_modules/qrcode/build/` folder.
 
-The precompiled bundle have support for [Internet Explorer 10+, Safari 5.1+, and all evergreen browsers](https://browserl.ist/?q=defaults%2C+IE+%3E%3D+10%2C+Safari+%3E%3D+5.1).
+The precompiled bundle have support for [Internet Explorer 10+, Safari 5.1+, and all evergreen browsers](https://browserl.ist/?q=defaults%2C+IE+%3E%3D+10%2C+Safari+%3E%3D+5.1). The `toBlob()` and `toArrayBuffer()` APIs require additional browser features, as described below.
 
 ### NodeJS
 Require the module `qrcode`
@@ -366,6 +366,8 @@ Browser:
 - [create()](#createtext-options)
 - [toCanvas()](#tocanvascanvaselement-text-options-cberror)
 - [toDataURL()](#todataurltext-options-cberror-url)
+- [toBlob()](#toblobtext-options-cberror-blob)
+- [toArrayBuffer()](#toarraybuffertext-options-cberror-arraybuffer)
 - [toString()](#tostringtext-options-cberror-string)
 
 Server:
@@ -495,6 +497,26 @@ QRCode.toDataURL('text', opts, function (err, url) {
   img.src = url
 })
 ```
+<br>
+
+#### `toBlob(text, [options], [cb(error, blob)])`
+#### `toBlob(canvasElement, text, [options], [cb(error, blob)])`
+Encodes the QR Code image as a `Blob`. If `canvasElement` is omitted, a new canvas is used.
+
+Accepts the same text and image options as [`toDataURL()`](#todataurltext-options-cberror-url), including `type` (defaults to `image/png`) and `rendererOpts.quality`.
+If the callback is omitted, returns a `Promise` that resolves to the `Blob`.
+
+This method is browser-only and requires [`HTMLCanvasElement.toBlob()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob).
+
+<br>
+
+#### `toArrayBuffer(text, [options], [cb(error, arrayBuffer)])`
+#### `toArrayBuffer(canvasElement, text, [options], [cb(error, arrayBuffer)])`
+Encodes the QR Code image and returns its binary bytes as an `ArrayBuffer` through the callback, or as a `Promise` if the callback is omitted.
+Accepts the same arguments and image options as [`toBlob()`](#toblobtext-options-cberror-blob).
+
+This method is browser-only and requires both [`HTMLCanvasElement.toBlob()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) and [`Blob.arrayBuffer()`](https://developer.mozilla.org/en-US/docs/Web/API/Blob/arrayBuffer), even when using a callback. There is no fallback for browsers without `Blob.arrayBuffer()`.
+
 <br>
 
 #### `toString(text, [options], [cb(error, string)])`
