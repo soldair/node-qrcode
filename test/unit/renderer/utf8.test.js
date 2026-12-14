@@ -28,6 +28,13 @@ test('Utf8Renderer render', function (t) {
   t.type(str, 'string',
     'Should return a string')
 
+  t.notThrow(function () {
+    str = Utf8Renderer.render(sampleQrData, { margin: 1 })
+  }, 'Should not throw with an odd margin')
+
+  t.equal(str.split('\n')[0], ' '.repeat(sampleQrData.modules.size + 2),
+    'Should start with a blank line when margin is odd')
+
   t.end()
 })
 
