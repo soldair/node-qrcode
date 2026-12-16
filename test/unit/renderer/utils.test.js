@@ -49,6 +49,15 @@ test('Utils getOptions', function (t) {
     },
     'Should return correct colors value from numbers')
 
+  for (const dark of ['#1234567', '#ff00zz', 'ab#c']) {
+    t.throw(function () { Utils.getOptions({ color: { dark } }) },
+      /Invalid hex color/, 'Should reject ' + dark)
+  }
+
+  t.deepEqual(Utils.getOptions({ color: { dark: '#AbC8' } }).color.dark,
+    { r: 170, g: 187, b: 204, a: 136, hex: '#AAbbCC' },
+    'Should accept mixed-case shorthand with alpha')
+
   t.throw(function () { Utils.getOptions({ color: { dark: true } }) },
     'Should throw if color is not a string')
 
