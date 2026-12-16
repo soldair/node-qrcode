@@ -176,3 +176,18 @@ test('Svg renderToFile', function (t) {
 
   fsStub.restore()
 })
+
+test('Svg render with non numeric margin', function (t) {
+  const data = QRCode.create('sample text', { version: 2 })
+  const svg = SvgRenderer.render(data, {
+    margin: '0"><script>alert(1)</script><svg a="'
+  })
+
+  t.notMatch(svg, '<script>',
+    'Should not inject margin value in svg markup')
+
+  t.match(svg, 'viewBox="' + getExpectedViewbox(data.modules.size, 4) + '"',
+    'Should use default margin if margin is not a number')
+
+  t.end()
+})
