@@ -120,6 +120,28 @@ test('toString svg', function (t) {
   })
 })
 
+test('SVG fillPath works with server and browser renderers', async function (t) {
+  const options = {
+    type: 'svg',
+    width: 257,
+    margin: 2,
+    color: { dark: '#12345680', light: '#0000' },
+    rendererOpts: { fillPath: true }
+  }
+  const text = 'sample text'
+  const svg = await QRCode.toString(text, options)
+  t.equal(await browser.toString(text, options), svg)
+  t.match(svg, 'width="257" height="257" viewBox="0 0 25 25"')
+  t.match(svg, '<path fill="#123456" fill-opacity=".50"')
+  t.equal(svg.match(/<path/g).length, 1)
+
+  options.rendererOpts.fillPath = false
+  const strokes = await QRCode.toString(text, options)
+  delete options.rendererOpts
+  t.equal(strokes, await QRCode.toString(text, options))
+  t.match(strokes, '<path stroke="#123456" stroke-opacity=".50"')
+})
+
 test('toString browser svg', function (t) {
   const file = path.join(__dirname, '/svgtag.expected.out')
 

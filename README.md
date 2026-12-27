@@ -752,6 +752,25 @@ Default: `#ffffffff`
 
 Color of light module. Value must be in hex format (RGBA).<br>
 
+##### `rendererOpts.fillPath` (SVG only)
+Type: `Boolean`<br>
+Default: `false`
+
+If a document viewer shows gaps between rows when scaling an SVG, set
+`fillPath` to draw the outlines of dark areas as a single filled path.
+Adjacent modules share a continuous fill. This can produce larger SVG files.
+The default renderer uses compact horizontal strokes.
+
+```javascript
+QRCode.toString('sample text', {
+  type: 'svg',
+  rendererOpts: { fillPath: true }
+}, function (err, svg) {
+  if (err) throw err
+  console.log(svg)
+})
+```
+
 <br>
 
 ## GS1 QR Codes

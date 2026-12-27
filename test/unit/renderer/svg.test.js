@@ -140,6 +140,36 @@ test('Svg render', function (t) {
   })
 })
 
+test('Svg draws only the outer edges of adjacent modules', function (t) {
+  // With a fractional margin there should still be no interior stroke or
+  // shared edge for a renderer to anti-alias between the three rows.
+  const data = { modules: { size: 3, data: new Uint8Array(9).fill(1) } }
+  const svg = SvgRenderer.render(data, {
+    margin: 0.25,
+    width: 97,
+    rendererOpts: { fillPath: true }
+  })
+  t.match(svg, '<path fill="#000000" d="M0.25 0.25h3v3h-3z"/>')
+  t.notMatch(svg, 'stroke=')
+  t.end()
+})
+
+test('Svg preserves holes, islands and diagonally touching modules', function (t) {
+  const rows = ['11111', '10001', '10101', '10001', '11111']
+  const data = { modules: { size: 5, data: Uint8Array.from(rows.join('')) } }
+  const options = {
+    margin: 0,
+    color: { light: '#0000' },
+    rendererOpts: { fillPath: true }
+  }
+  const svg = SvgRenderer.render(data, options)
+  t.match(svg, 'd="M0 0h5v5h-5zM1 1v3h3v-3zM2 2h1v1h-1z"')
+
+  const diagonal = { modules: { size: 2, data: [1, 0, 0, 1] } }
+  t.match(SvgRenderer.render(diagonal, options), 'M0 0h1v1h-1zM1 1h1v1h-1z')
+  t.end()
+})
+
 test('Svg renderToFile', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   const fileName = 'qrimage.svg'
