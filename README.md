@@ -515,6 +515,18 @@ Text to encode or a list of objects describing segments.
   Output format.<br>
   Possible values are: `terminal`,`utf8`, and `svg`.
 
+- ###### `rendererOpts.title` **(svg only)**
+  Type: `String`<br>
+  A non-blank title adds `role="img"` to the SVG and a `<title>` element
+  as its first child. The title is treated as plain text.
+
+  ```javascript
+  QRCode.toString('https://example.com/menu', {
+    type: 'svg',
+    rendererOpts: { title: 'Scan for the lunch menu' }
+  })
+  ```
+
 See [Options](#options) for other settings.
 
 ##### `cb`
