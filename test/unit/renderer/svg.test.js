@@ -176,3 +176,15 @@ test('Svg renderToFile', function (t) {
 
   fsStub.restore()
 })
+
+test('SVG title is optional and treated as text', function (t) {
+  const data = QRCode.create('sample text')
+  const plain = SvgRenderer.render(data)
+  const render = title => SvgRenderer.render(data, { rendererOpts: { title } })
+
+  t.equal(render('  '), plain)
+  t.equal(render(null), plain)
+  t.equal(render('A & B </title><path/>'), plain.replace('><path',
+    ' role="img"><title>A &amp; B &lt;/title&gt;&lt;path/&gt;</title><path'))
+  t.end()
+})
