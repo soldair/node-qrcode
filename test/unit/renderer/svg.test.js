@@ -140,6 +140,20 @@ test('Svg render', function (t) {
   })
 })
 
+test('Svg render ignores invalid margin', function (t) {
+  const data = QRCode.create('sample text', { version: 2 })
+  const size = data.modules.size
+  const svg = SvgRenderer.render(data, {
+    margin: '0"><script>alert(1)</script><svg a="'
+  })
+
+  t.equal(svg.includes('<script>'), false,
+    'Should not include injected markup')
+  t.ok(svg.includes('viewBox="' + getExpectedViewbox(size, 4) + '"'),
+    'Should use default margin')
+  t.end()
+})
+
 test('Svg renderToFile', function (t) {
   const sampleQrData = QRCode.create('sample text', { version: 2 })
   const fileName = 'qrimage.svg'
